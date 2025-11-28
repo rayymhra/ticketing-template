@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cloverbell concerts ☆</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Kalam:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #e8d5c4;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.5) 10%, transparent 10%);
+            background-size: 40px 40px;
+            font-family: 'Kalam', cursive;
+            color: #7a6651;
+            line-height: 1.6;
+        }
+        
+        .top-banner {
+            width: 100%;
+            height: 57px;
+            background-image: url('assets/img/man.png');
+            background-repeat: repeat-x;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #fffef9;
+            border-radius: 0;
+            padding: 0;
+            position: relative;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Scalloped border with separate div elements */
+        .scalloped-border {
+            position: relative;
+            padding: 30px;
+        }
+        
+        .border {
+            position: absolute;
+            background: url('assets/img/right-brown-scalloped-border.png') 0px 0px / contain;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        #b-right {
+            width: 33px;
+            height: 100%;
+            background-repeat: repeat-y;
+            top: 0;
+            right: -20px;
+        }
+        
+        #b-left {
+            width: 33px;
+            height: 100%;
+            background-repeat: repeat-y;
+            top: 0;
+            left: -20px;
+            transform: rotate(180deg);
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            border-bottom: 2px dashed #d4b5a0;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .header-decoration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .header-house {
+            width: 80px;
+            height: 70px;
+            background: #f5dcc8;
+            border: 2px solid #c9a88a;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+        
+        .header-house::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 30px solid #c9a88a;
+        }
+        
+        .header-house::after {
+            content: '♪';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5em;
+            color: #c9a88a;
+        }
+        
+        h1 {
+            font-family: 'Indie Flower', cursive;
+            font-size: 2.8em;
+            color: #8b7361;
+            margin: 10px 0;
+            font-weight: 400;
+        }
+        
+        .subtitle {
+            font-size: 1em;
+            color: #9d8b7a;
+            font-style: italic;
+        }
+        
+        .intro-box {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 0.95em;
+            color: #6b5d52;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .intro-box::before {
+            content: '🌸';
+            margin-right: 8px;
+        }
+        
+        .intro-image {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: auto;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            background: #f5dcc8;
+            border: 2px solid #c9a88a;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #7a6651;
+            transition: all 0.2s;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+        }
+        
+        .nav-item:not(:last-child) {
+            border-right: none;
+        }
+        
+        .nav-item:hover {
+            background: #f0d4bd;
+        }
+        
+        .nav-item.active {
+            background: #e8c4ad;
+            font-weight: 700;
+        }
+        
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 5px;
+            background: #c9a88a;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+        }
+        
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-family: 'Indie Flower', cursive;
+            font-size: 2em;
+            color: #8b7361;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 400;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .event-card {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 20px;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event-icon {
+            position: absolute;
+            top: -15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: #f5dcc8;
+            border: 2px solid #c9a88a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        
+        .event-title {
+            font-size: 1.3em;
+            color: #8b7361;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .event-details {
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+        
+        .event-details div {
+            margin: 5px 0;
+        }
+        
+        .event-price {
+            font-size: 1.4em;
+            color: #a67c5c;
+            font-weight: 700;
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border: 2px dashed #e8d5c4;
+        }
+        
+        .button {
+            background: #c9a88a;
+            color: white;
+            border: 2px solid #a68866;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-family: 'Kalam', cursive;
+            font-size: 1em;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .button:hover {
+            background: #b89977;
+            transform: translateY(-2px);
+        }
+        
+        .form-container {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1em;
+            color: #7a6651;
+            font-weight: 700;
+        }
+        
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e8d5c4;
+            background: white;
+            font-family: 'Kalam', cursive;
+            font-size: 0.95em;
+            color: #7a6651;
+        }
+        
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #c9a88a;
+        }
+        
+        .order-summary {
+            background: white;
+            border: 2px dashed #c9a88a;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        
+        .order-summary h3 {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.5em;
+            color: #8b7361;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 400;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-size: 1em;
+        }
+        
+        .summary-total {
+            border-top: 2px dashed #e8d5c4;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #a67c5c;
+        }
+        
+        .submit-button {
+            background: #a67c5c;
+            color: white;
+            border: 2px solid #8b6851;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-family: 'Kalam', cursive;
+            font-size: 1.1em;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        
+        .submit-button:hover {
+            background: #96705a;
+            transform: translateY(-2px);
+        }
+        
+        .orders-list {
+            margin-top: 20px;
+        }
+        
+        .order-item {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .order-item::before {
+            content: '🎫';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+        }
+        
+        .order-header {
+            font-size: 1.2em;
+            color: #8b7361;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .order-details {
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9d8b7a;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        
+        .about-content {
+            text-align: center;
+            line-height: 2;
+            font-size: 1em;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+        }
+        
+        .stats-box {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 2px dashed #d4b5a0;
+            margin-top: 40px;
+            color: #9d8b7a;
+            font-size: 0.9em;
+        }
+        
+        footer p {
+            margin: 8px 0;
+        }
+        
+        .footer-divider {
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+        
+        /* New styles for teacher's form structure */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .form-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .payment-methods {
+            margin-top: 20px;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .form-check-input {
+            margin-right: 8px;
+        }
+        
+        .form-check-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .summary-card {
+            background: #f9f4ef;
+            border: 2px solid #e8d5c4;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-event {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .summary-event img {
+            width: 96px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .summary-event-details {
+            font-size: 0.9em;
+        }
+        
+        .summary-event-title {
+            font-weight: 700;
+            color: #8b7361;
+            margin-bottom: 5px;
+        }
+        
+        .summary-event-meta {
+            display: flex;
+            gap: 15px;
+            color: #9d8b7a;
+            font-size: 0.85em;
+        }
+        
+        .summary-breakdown {
+            border: 2px dashed #e8d5c4;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .nav-item {
+                min-width: 100px;
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-image {
+                position: static;
+                transform: none;
+                display: block;
+                margin: 15px auto 0;
+            }
+            
+            .border {
+                display: none; /* Hide borders on mobile for better layout */
+            }
+            
+            .form-col {
+                min-width: 100%;
+            }
+            
+            .payment-option {
+                min-width: 100%;
+            }
+            
+            .summary-event {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .summary-event-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .section {
+            padding: 30px 20px;
+            animation: fadeIn 0.4s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner"></div>
+    
+    <div class="container">
+        <div class="scalloped-border">
+            <!-- Scalloped border elements -->
+            <div class="border" id="b-right"></div>
+            <div class="border" id="b-left"></div>
+            <div class="border" id="b-top"></div>
+            <div class="border" id="b-bottom"></div>
+            
+            <header>
+                <div class="header-decoration">
+                    <div class="header-house"></div>
+                    <div style="text-align: center;">
+                        <h1>cloverbell concerts ☆</h1>
+                    </div>
+                    <div class="header-house"></div>
+                </div>
+                <p class="subtitle">welcome to my cozy concert corner ♪</p>
+            </header>
+            
+            <div class="intro-box">
+                Hello internet wanderer! Welcome to my little corner for concert tickets. ☆<br>
+                This is a restful place where you can browse upcoming shows and book your tickets.<br>
+                Here's a cup of hot choco and a snack to enjoy while you're exploring! ☕🍪
+                <img src="assets/img/tenkawa.png" alt="Tenkawa" class="intro-image">
+            </div>
+            
+           <nav>
+                <div class="nav-item" data-section="events">
+                    <div class="nav-icon">🏠</div>
+                    <div><a href="home.html">Home</a></div>
+                </div>
+                <div class="nav-item" data-section="booking">
+                    <div class="nav-icon">📝</div>
+                    <div><a href="book.html">book</a></div>
+                </div>
+               
+                <div class="nav-item" data-section="about">
+                    <div class="nav-icon">💌</div>
+                    <div><a href="about.html">About</a></div>
+                </div>
+            </nav>
+            
+            <!-- Booking Section -->
+            <div class="section" id="booking">
+                <h2>book your tickets ☆</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: #9d8b7a;">
+                    Fill in your details below and we'll save you a spot! ♪
+                </p>
+                
+                <div class="form-container">
+                    <h3 class="form-label">✨ Detail Pemesan</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label class="form-label">Nama lengkap</label>
+                                <input type="text" class="form-input" placeholder="Nama sesuai KTP">
+                            </div>
+                            <div class="form-col">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="nama@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label class="form-label">No HP</label>
+                                <input type="tel" class="form-input" placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div class="form-col">
+                                <label class="form-label">Jumlah tiket</label>
+                                <input type="number" class="form-input" min="1" max="10" value="1">
+                            </div>
+                            <div class="form-col">
+                                <label class="form-label">Kelas</label>
+                                <select class="form-select">
+                                    <option selected>Festival</option>
+                                    <option>VIP</option>
+                                    <option>VVIP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="payment-methods">
+                            <h3 class="form-label">Metode Pembayaran</h3>
+                            <div class="payment-options">
+                                <div class="payment-option">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pay" id="pay-ewallet" checked>
+                                        <label class="form-check-label" for="pay-ewallet">E-Wallet</label>
+                                    </div>
+                                </div>
+                                <div class="payment-option">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pay" id="pay-transfer">
+                                        <label class="form-check-label" for="pay-transfer">Transfer Bank</label>
+                                    </div>
+                                </div>
+                                <div class="payment-option">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pay" id="pay-card">
+                                        <label class="form-check-label" for="pay-card">Kartu Kredit</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms">
+                            <label class="form-check-label" for="terms">Saya setuju dengan Syarat & Ketentuan</label>
+                        </div>
+                    </form>
+                    
+                    <div class="summary-card">
+                        <h3 class="form-label">Ringkasan Pesanan</h3>
+                        <div class="summary-event">
+                            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?q=80&w=1200&auto=format&fit=crop" alt="Event">
+                            <div class="summary-event-details">
+                                <div class="summary-event-title">Sounds of Jakarta</div>
+                                <div class="summary-event-meta">
+                                    <span>Istora Senayan</span>
+                                    <span>12 Jan 2026</span>
+                                    <span>19:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-breakdown">
+                            <div class="summary-row">
+                                <span>Harga per tiket</span>
+                                <span>Rp350.000</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Biaya layanan</span>
+                                <span>Rp10.000</span>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span>Total</span>
+                                <span>Rp360.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="submit-button" id="submit-order">Bayar Sekarang ♪</button>
+                </div>
+            </div>
+            
+            
+            
+            
+            
+            <footer>
+                <p class="footer-divider">☆ // ♪ // ☆</p>
+                <p>© 2025 cloverbell concerts</p>
+                <p style="margin-top: 15px;">🎵 ☕ 🎸 ♪ ☆</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Sample orders
+        const sampleOrders = [
+            { id: 1, name: "Alex Johnson", event: "Neon Dreams Tour", quantity: 2, total: 90 },
+            { id: 2, name: "Sam Wilson", event: "Retro Wave Festival", quantity: 1, total: 65 }
+        ];
+
+        // DOM elements
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const submitBtn = document.getElementById('submit-order');
+        const ordersContainer = document.getElementById('orders-container');
+        const bookButtons = document.querySelectorAll('.book-btn');
+        const ticketsSold = document.getElementById('tickets-sold');
+
+        // Navigation
+        
+
+        // Initialize orders
+        function initializeOrders() {
+            if (sampleOrders.length === 0) {
+                ordersContainer.innerHTML = '<div class="empty-state">no orders yet! book your first concert! ♪</div>';
+            } else {
+                ordersContainer.innerHTML = '';
+                sampleOrders.forEach(order => {
+                    addOrderToDisplay(order);
+                });
+            }
+        }
+
+        
+
+        
+
+        // Form submission
+        submitBtn.addEventListener('click', function() {
+            const name = document.querySelector('input[placeholder="Nama sesuai KTP"]').value.trim();
+            const email = document.querySelector('input[placeholder="nama@email.com"]').value.trim();
+            const phone = document.querySelector('input[placeholder="08xxxxxxxxxx"]').value.trim();
+            const quantity = parseInt(document.querySelector('input[type="number"]').value) || 0;
+            const terms = document.getElementById('terms').checked;
+            
+            if (!name || !email || !phone || quantity < 1 || !terms) {
+                alert('please fill out all fields and agree to the terms! ☆');
+                return;
+            }
+            
+            const orderId = sampleOrders.length + 1;
+            const eventName = "Sounds of Jakarta"; // Default event for now
+            const total = 360000; // Default total for now
+            
+            const newOrder = {
+                id: orderId,
+                name: name,
+                event: eventName,
+                quantity: quantity,
+                total: total
+            };
+            
+            sampleOrders.push(newOrder);
+            
+            const emptyState = ordersContainer.querySelector('.empty-state');
+            if (emptyState) {
+                ordersContainer.innerHTML = '';
+            }
+            
+            addOrderToDisplay(newOrder);
+            
+            const currentTickets = parseInt(ticketsSold.textContent);
+            ticketsSold.textContent = (currentTickets + quantity).toString().padStart(6, '0');
+            
+            alert(`thank you, ${name}! ☆\nyour tickets for ${eventName} have been booked!\ntotal: Rp${total.toLocaleString()} ♪`);
+            
+            document.querySelector('input[placeholder="Nama sesuai KTP"]').value = '';
+            document.querySelector('input[placeholder="nama@email.com"]').value = '';
+            document.querySelector('input[placeholder="08xxxxxxxxxx"]').value = '';
+            document.querySelector('input[type="number"]').value = 1;
+            document.getElementById('terms').checked = false;
+            
+            navItems.forEach(nav => nav.classList.remove('active'));
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.querySelector('.nav-item[data-section="orders"]').classList.add('active');
+            document.getElementById('orders').classList.add('active');
+        });
+
+    
+    </script>
+</body>
+</html>
